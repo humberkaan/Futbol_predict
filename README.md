@@ -1,12 +1,12 @@
 # Futbol_predict
 
-Simulador de fútbol en C++. Estima las probabilidades de victoria, empate y derrota al repetir un partido 10,000 veces.
+Simulador de fútbol. Estima las probabilidades de victoria, empate y derrota al repetir un partido 10,000 veces.
 
-[Ver el código en simulador.cpp](simulador.cpp)
+
 
 ## Cómo funciona
 
-1. En `main`, cada equipo tiene partidos jugados (PJ), goles a favor (GF), goles en contra (GC) y promedio de goles por equipo y partido de su competición (μ).
+1. Cada equipo tiene partidos jugados (PJ), goles a favor (GF), goles en contra (GC) y promedio de goles por equipo y partido de su competición (μ).
 2. El programa calcula los goles esperados (λ) de cada equipo a partir de su ataque y de los goles que suele recibir el rival.
 3. Poisson genera un número entero de goles para cada equipo de forma independiente. Monte Carlo repite el partido y cuenta los resultados.
 
@@ -29,6 +29,27 @@ P(G=k)=\frac{e^{-\lambda}\lambda^k}{k!}
 $$
 
 La probabilidad estimada de cada resultado es su conteo dividido entre el número de simulaciones.
+
+## Significado de las variables
+
+| Símbolo | Significado |
+|---|---|
+| A, B | Los dos equipos que se enfrentan. |
+| PJ | Partidos jugados por el equipo en el período analizado. |
+| GF | Total de goles a favor del equipo en esos partidos. |
+| GC | Total de goles en contra del equipo en esos partidos. |
+| μ | Promedio de goles por equipo y partido en la competición y el período de referencia. Se calcula como goles totales / (2 × partidos). |
+| Ataque | Índice de goles anotados respecto a μ. Un valor mayor que 1 indica que el equipo anota por encima del promedio tras el ajuste. |
+| Defensa | Índice de goles concedidos respecto a μ. Un valor menor que 1 indica que el equipo concede por debajo del promedio tras el ajuste. |
+| λA, λB | Goles esperados de A y B, respectivamente, en el partido simulado. En C++ son `lambda_a` y `lambda_b`. |
+| λ | Goles esperados del equipo al que se aplica Poisson. |
+| G | Número de goles anotados por ese equipo en un partido simulado. |
+| k | Cantidad exacta de goles cuya probabilidad se calcula, como 0, 1 o 2. |
+| P(G = k) | Probabilidad de que el equipo anote exactamente k goles. |
+| e | Base del logaritmo natural, aproximadamente 2.71828. En C++, `exp(-lambda)` calcula e elevado a −λ. |
+| k! | Factorial de k. Por ejemplo, 3! = 3 × 2 × 1 = 6 y 0! = 1. |
+
+El **5** representa el ajuste de cinco partidos promedio. El **1.35** es la referencia de goles por equipo en campo neutral. Ambos valores son supuestos del prototipo.
 
 ## Ejemplo
 
