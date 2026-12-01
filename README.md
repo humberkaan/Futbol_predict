@@ -1,9 +1,33 @@
 # Futbol_predict
 
+A football simulator written in C++, with match reports in Python. It simulates each fixture 10,000 times and compares the most likely outcome (home win, draw or away win) with the actual result.
+
+## How it works
+
+The simulator uses each club’s scoring and defensive record in its own league and season. It estimates how many goals each team might score against its opponent, then samples 10,000 scorelines to estimate the chance of each outcome. All fixtures are simulated on neutral ground.
+
+For a season review, choose La Liga or the Premier League. The program works through the latest season in the CSV one date at a time. It makes every prediction for a date before adding that day’s results to the team records.
+
+## Run a season review
+
+```sh
+c++ -std=c++17 -Wall -Wextra -Wpedantic simulador.cpp -o simulador
+./simulador --comparar
+```
+
+Choose `1` for La Liga or `2` for the Premier League. To open a match-by-match report after compiling, run `python3 histograma.py` with Matplotlib installed.
+
+## How often did the model pick the right outcome?
+
+Through November 30, 2026, the model picked the correct outcome in **63 of 127 La Liga fixtures** and **47 of 110 Premier League fixtures**. The chart covers fixtures with a prediction. Another 12 La Liga and 10 Premier League fixtures had insufficient prior data.
+
+![Correct and incorrect outcome predictions. La Liga 49.61% correct, Premier League 42.73% correct.](aciertos_por_liga.png)
+
+## Español
+
 Simulador de fútbol en C++ con informes por liga en Python. Simula 10,000 veces cada cruce y compara el desenlace más probable (victoria local, empate o victoria visitante) con el resultado real.
 
 ## Ejecutar desde la terminal
-
 
 ```sh
 c++ -std=c++17 -Wall -Wextra -Wpedantic simulador.cpp -o simulador
@@ -32,6 +56,12 @@ Cada línea muestra los goles esperados, las probabilidades de victoria local, e
 | Premier League | 120 | 10 | 110 | 47 | 63 | 42.73 % |
 
 El promedio es `100 × aciertos / partidos evaluados`. Por ejemplo, en La Liga hubo 63 aciertos en 127 pronósticos. El error absoluto medio que también imprime la terminal se expresa en goles por equipo (0.97 en La Liga y 0.98 en la Premier League).
+
+Las barras de cada gráfica cuentan los pronósticos y los resultados reales por tipo de desenlace. Para comprobar si coincidieron en el mismo partido, consulta la tabla del informe.
+
+![La Liga 2026/27. Victorias locales, empates y victorias visitantes pronosticadas y observadas.](histograma_la_liga.png)
+
+![Premier League 2026/27. Victorias locales, empates y victorias visitantes pronosticadas y observadas.](histograma_premier.png)
 
 ### Informe por partido
 
