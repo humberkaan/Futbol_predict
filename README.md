@@ -4,6 +4,21 @@ Simulador de fútbol. Estima las probabilidades de victoria, empate y derrota al
 
 
 
+## Ejecutar desde la terminal
+
+En macOS o Linux, abre la carpeta del repositorio. Compila el modelo una vez con un compilador de C++ y vuelve a compilarlo cuando modifiques `simulador.cpp`.
+
+```sh
+c++ -std=c++17 -Wall -Wextra -Wpedantic simulador.cpp -o simulador
+./simulador
+```
+
+Para calcular otro partido, ejecuta `./simulador` desde esa misma carpeta. Elige por número la temporada y el club del equipo A y repite para B. Puedes cruzar clubes de ligas o temporadas distintas. El partido se simula en campo neutral y la semilla fija (42) permite repetir el resultado.
+
+## Base de clubes
+
+[datos/clubes.csv](datos/clubes.csv) contiene 2,137 marcadores de la Premier League y La Liga. Cada fila incluye la competición y temporada, la fecha, los clubes local y visitante y sus goles. El modelo calcula PJ, GF y GC con los partidos del club en la temporada elegida. Para la temporada 2026/27, el corte es el 22 de noviembre de 2026. [Fuente de los datos](https://football-data.co.uk/downloadm.php).
+
 ## Cómo funciona
 
 1. Cada equipo tiene partidos jugados (PJ), goles a favor (GF), goles en contra (GC) y promedio de goles por equipo y partido de su competición (μ).
@@ -56,18 +71,3 @@ Porcentaje estimado del resultado = 100 × n / N
 
 - **n** es el número de simulaciones en las que ocurrió el resultado elegido (victoria de A, empate o victoria de B).
 - **N** es el total de partidos simulados. El programa usa 10,000.
-
-## Ejemplo
-
-Con los datos ilustrativos del código, el equipo A tiene λ = 1.326 y el B tiene λ = 0.990. Con semilla 42, A gana 4,501 de los 10,000 partidos simulados. Su probabilidad estimada es **45.01%**. El empate queda en **27.50%** y la victoria de B en **27.49%**.
-
-## Ejecutar
-
-```sh
-c++ -std=c++17 -Wall -Wextra -Wpedantic simulador.cpp -o /tmp/futbol-simulador
-/tmp/futbol-simulador
-```
-
-## Datos de la aplicación
-
-Consulta los CSV de clubes y selecciones, sus campos y fuentes en [datos/](datos/README.md). El ejemplo de C++ carga sus entradas desde el código.
