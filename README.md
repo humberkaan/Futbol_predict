@@ -4,14 +4,11 @@ Simulador de fútbol en C++ con informes por liga en Python. Simula 10,000 veces
 
 ## Ejecutar desde la terminal
 
-En macOS o Linux, abre la carpeta del repositorio. Compila el modelo una vez con un compilador de C++ y vuelve a compilarlo cuando modifiques `simulador.cpp`.
 
 ```sh
 c++ -std=c++17 -Wall -Wextra -Wpedantic simulador.cpp -o simulador
 ./simulador
 ```
-
-Para calcular otro partido, ejecuta `./simulador` desde esa misma carpeta. Elige por número la temporada y el club del equipo A y repite para B. Puedes cruzar clubes de ligas o temporadas distintas. El partido se simula en campo neutral y la semilla fija (42) permite repetir el resultado.
 
 ## Base de clubes
 
