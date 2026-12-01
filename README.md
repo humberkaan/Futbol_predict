@@ -21,7 +21,7 @@ Choose `1` for La Liga or `2` for the Premier League. To open a match-by-match r
 
 Through November 30, 2026, the model picked the correct outcome in **63 of 127 La Liga fixtures** and **47 of 110 Premier League fixtures**. The chart covers fixtures with a prediction. Another 12 La Liga and 10 Premier League fixtures had insufficient prior data.
 
-![Correct and incorrect outcome predictions. La Liga 49.61% correct, Premier League 42.73% correct.](aciertos_por_liga.png)
+![Correct and incorrect outcome predictions. La Liga 49.61% correct, Premier League 42.73% correct.](histogramas/aciertos_por_liga.png)
 
 ## Español
 
@@ -59,9 +59,9 @@ El promedio es `100 × aciertos / partidos evaluados`. Por ejemplo, en La Liga h
 
 Las barras de cada gráfica cuentan los pronósticos y los resultados reales por tipo de desenlace. Para comprobar si coincidieron en el mismo partido, consulta la tabla del informe.
 
-![La Liga 2026/27. Victorias locales, empates y victorias visitantes pronosticadas y observadas.](histograma_la_liga.png)
+![La Liga 2026/27. Victorias locales, empates y victorias visitantes pronosticadas y observadas.](histogramas/histograma_la_liga.png)
 
-![Premier League 2026/27. Victorias locales, empates y victorias visitantes pronosticadas y observadas.](histograma_premier.png)
+![Premier League 2026/27. Victorias locales, empates y victorias visitantes pronosticadas y observadas.](histogramas/histograma_premier.png)
 
 ### Informe por partido
 
@@ -73,7 +73,7 @@ python3 histograma.py
 
 Elige la liga. Se abrirá un informe HTML con una fila por cada partido, incluidos los que carecen de pronóstico. La tabla muestra los goles esperados y el marcador final, las tres probabilidades y si el pronóstico acertó el desenlace. Al pie aparece el promedio de aciertos. La gráfica cuenta las victorias locales, empates y victorias visitantes pronosticadas y observadas en los mismos partidos evaluados.
 
-Para generar los archivos sin abrir el navegador, usa `python3 histograma.py --sin-abrir`. Los informes y sus gráficas se guardan en la carpeta del repositorio. [Informe de La Liga](histograma_la_liga.html) · [Informe de la Premier League](histograma_premier.html)
+Para generar los archivos sin abrir el navegador, usa `python3 histograma.py --sin-abrir`. Los informes HTML se guardan en la raíz del repositorio y sus gráficas en `histogramas/`. [Informe de La Liga](histograma_la_liga.html) · [Informe de la Premier League](histograma_premier.html)
 
 ## Repetir el último partido
 

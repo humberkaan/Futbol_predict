@@ -81,7 +81,9 @@ def informe(opcion):
     resumen = (f"Promedio de aciertos: {promedio} ({aciertos} de {evaluados}). "
                f"Partidos sin pronóstico: {len(partidos) - evaluados}.")
     nombre = "histograma_la_liga" if opcion == "1" else "histograma_premier"
-    imagen = CARPETA / f"{nombre}.png"
+    graficas = CARPETA / "histogramas"
+    graficas.mkdir(exist_ok=True)
+    imagen = graficas / f"{nombre}.png"
     grafica(temporada, predichos, reales, imagen)
     columnas = ["Fecha", "Partido (local – visitante)", "Pronóstico", "Resultado real",
                 "Goles esperados", "Marcador real", "% local / empate / visita", "Evaluación"]
@@ -92,7 +94,7 @@ def informe(opcion):
 <style>body{{font:16px system-ui;margin:2rem;color:#19313a}}img{{width:min(100%,900px)}}
 section{{overflow-x:auto}}table{{border-collapse:collapse;width:100%}}td,th{{padding:.6rem;text-align:left}}
 th{{background:#194b5a;color:white}}tr:nth-child(even){{background:#eff5f6}}</style>
-<h1>{escape(temporada)}</h1><img src="{imagen.name}" alt="Frecuencias de pronósticos y resultados reales">
+<h1>{escape(temporada)}</h1><img src="{imagen.relative_to(CARPETA).as_posix()}" alt="Frecuencias de pronósticos y resultados reales">
 <h2>Comparación de los {len(partidos)} partidos</h2><section><table><thead><tr>{encabezados}</tr></thead>
 <tbody>{''.join(filas)}</tbody></table></section><p><strong>{resumen}</strong></p></html>""", encoding="utf-8")
     print(resumen, destino, sep="\n")
