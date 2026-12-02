@@ -17,7 +17,13 @@ c++ -std=c++17 -Wall -Wextra -Wpedantic simulador.cpp -o simulador
 ./simulador --comparar
 ```
 
-Choose `1` for La Liga or `2` for the Premier League. To open a match-by-match report after compiling, run `python3 histograma.py` with Matplotlib installed.
+Choose `1` for La Liga or `2` for the Premier League. After compiling, use Python 3 and Matplotlib to generate the chart for either league and open its match report:
+
+```sh
+python3 histograma.py
+```
+
+To browse the saved charts on macOS, run `open histogramas/`.
 
 ## How often did the model pick the right outcome?
 
@@ -37,6 +43,16 @@ IA usada de apoyo: OpenIA ChatGPT Codex, Astra 6.2 y Sol 6.2
 c++ -std=c++17 -Wall -Wextra -Wpedantic simulador.cpp -o simulador
 ./simulador
 ```
+
+### Abrir los histogramas
+
+Con el simulador compilado y Matplotlib instalado, ejecuta desde la carpeta del proyecto:
+
+```sh
+python3 histograma.py
+```
+
+Elige `1` para La Liga o `2` para la Premier League. Se abrirá el informe con la gráfica y los resultados de cada partido. Para ver las imágenes ya guardadas en tu Mac, ejecuta `open histogramas/`.
 
 ## Base de clubes
 
