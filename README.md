@@ -2,6 +2,8 @@
 
 A football simulator written in C++, with match reports in Python. It simulates each fixture 10,000 times and compares the most likely outcome (home win, draw or away win) with the actual result.
 
+AI used for support: OpenAI ChatGPT Codex: Astra 6.2 and Sol 6.2
+
 ## How it works
 
 The simulator uses each club’s scoring and defensive record in its own league and season. It estimates how many goals each team might score against its opponent, then samples 10,000 scorelines to estimate the chance of each outcome. All fixtures are simulated on neutral ground.
@@ -26,6 +28,8 @@ Through November 30, 2026, the model picked the correct outcome in **63 of 127 L
 ## Español
 
 Simulador de fútbol en C++ con informes por liga en Python. Simula 10,000 veces cada cruce y compara el desenlace más probable (victoria local, empate o victoria visitante) con el resultado real.
+
+IA usada de apoyo: OpenIA ChatGPT Codex, Astra 6.2 y Sol 6.2
 
 ## Ejecutar desde la terminal
 
